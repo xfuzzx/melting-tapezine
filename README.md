@@ -31,7 +31,7 @@ working library (uploads, editing); this folder is what visitors see.
 1. In the repo: **Settings → Pages**.
 2. Source: **Deploy from a branch** → Branch: `main`, folder `/ (root)` → **Save**.
 3. Wait a minute, then the site is live at
-   `https://xfuzzx.github.io/melting-tapes/`
+   `https://xfuzzx.github.io/melting-tapezine/`
    (Settings → Pages shows the exact address once it is published.)
 
 ## 3. Upload a concert audio file (Release asset)
@@ -42,14 +42,14 @@ working library (uploads, editing); this folder is what visitors see.
 3. Drag the MP3/WAV into the assets box (each file must be **under
    2 GiB**). Publish / save.
 4. Right-click the uploaded file name → **Copy link address**. It looks like:
-   `https://github.com/xfuzzx/melting-tapes/releases/download/tapes/fuzz-so36.mp3`
+   `https://github.com/xfuzzx/melting-tapezine/releases/download/tapes/fuzz-so36.mp3`
 
 ## 4. Paste the URLs into the config
 
 In `index.html`, find the record in `RECORDS` and fill in:
 
 ```js
-audioUrl: "https://github.com/xfuzzx/melting-tapes/releases/download/tapes/fuzz-so36.mp3",
+audioUrl: "https://github.com/xfuzzx/melting-tapezine/releases/download/tapes/fuzz-so36.mp3",
 artworkUrl: "https://…/artwork.jpg",
 ```
 

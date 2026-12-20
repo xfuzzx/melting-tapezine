@@ -1,7 +1,7 @@
 {
   "name": "Melting Tapezine API",
   "version": 1,
-  "base": "https://xfuzzx.github.io/melting-tapes/",
+  "base": "https://xfuzzx.github.io/melting-tapezine/",
   "recordings": [
     {
       "id": "toy-dolls-nuernberg-2019-10-07",
@@ -12,7 +12,7 @@
       "city": "Nürnberg, Germany",
       "genre": "Punk",
       "durationSec": 4754,
-      "audio": "https://xfuzzx.github.io/melting-tapes/audio/toy-dolls-nuernberg-2019.m4a"
+      "audio": "https://xfuzzx.github.io/melting-tapezine/audio/toy-dolls-nuernberg-2019.m4a"
     },
     {
       "id": "the-devils-fuerth-2019-11-16",
@@ -23,7 +23,7 @@
       "city": "Fürth, Germany",
       "genre": "Garage / Rock n'Roll",
       "durationSec": 1552,
-      "audio": "https://xfuzzx.github.io/melting-tapes/audio/the-devils-fuerth-2019.m4a"
+      "audio": "https://xfuzzx.github.io/melting-tapezine/audio/the-devils-fuerth-2019.m4a"
     },
     {
       "id": "technopolice-bayreuth-2026-04-13",
@@ -34,7 +34,7 @@
       "city": "Bayreuth, Germany",
       "genre": "Egg Punk",
       "durationSec": 2307,
-      "audio": "https://xfuzzx.github.io/melting-tapes/audio/technopolice-bayreuth-2026.m4a"
+      "audio": "https://xfuzzx.github.io/melting-tapezine/audio/technopolice-bayreuth-2026.m4a"
     },
     {
       "id": "itches-fuerth-2026-05-04",
@@ -45,7 +45,7 @@
       "city": "Fürth, Germany",
       "genre": "Garage Punk",
       "durationSec": 3658,
-      "audio": "https://xfuzzx.github.io/melting-tapes/audio/itches-fuerth-2026.m4a"
+      "audio": "https://xfuzzx.github.io/melting-tapezine/audio/itches-fuerth-2026.m4a"
     },
     {
       "id": "orb-munich-2026-06-09",
@@ -56,7 +56,7 @@
       "city": "Munich, Germany",
       "genre": "Psychedelic Rock",
       "durationSec": 2972,
-      "audio": "https://xfuzzx.github.io/melting-tapes/audio/orb-munich-2026.m4a"
+      "audio": "https://xfuzzx.github.io/melting-tapezine/audio/orb-munich-2026.m4a"
     },
     {
       "id": "defiance-fuerth-2026-06-19",
@@ -67,7 +67,7 @@
       "city": "Fürth, Germany",
       "genre": "Hardcore Punk",
       "durationSec": 1471,
-      "audio": "https://xfuzzx.github.io/melting-tapes/audio/defiance-fuerth-2026.m4a"
+      "audio": "https://xfuzzx.github.io/melting-tapezine/audio/defiance-fuerth-2026.m4a"
     },
     {
       "id": "meatbodies-nuernberg-2026-08-19",
@@ -78,7 +78,7 @@
       "city": "Nürnberg, Germany",
       "genre": "Psychedelic Garage / Punk",
       "durationSec": 3712,
-      "audio": "https://xfuzzx.github.io/melting-tapes/audio/meatbodies-nuernberg-2026.m4a"
+      "audio": "https://xfuzzx.github.io/melting-tapezine/audio/meatbodies-nuernberg-2026.m4a"
     },
     {
       "id": "hassan-k-fuerth-2026-09-10",
@@ -89,7 +89,7 @@
       "city": "Fürth, Germany",
       "genre": "DIY / psych trance / experimental",
       "durationSec": 2849,
-      "audio": "https://xfuzzx.github.io/melting-tapes/audio/hassan-k-fuerth-2026.m4a"
+      "audio": "https://xfuzzx.github.io/melting-tapezine/audio/hassan-k-fuerth-2026.m4a"
     },
     {
       "id": "cosmic-kitten-fuerth-2026-10-13",
@@ -100,7 +100,7 @@
       "city": "Fürth, Germany",
       "genre": "Alternative / Punk / Grunge",
       "durationSec": 2803,
-      "audio": "https://xfuzzx.github.io/melting-tapes/audio/cosmic-kitten-fuerth-2026.m4a"
+      "audio": "https://xfuzzx.github.io/melting-tapezine/audio/cosmic-kitten-fuerth-2026.m4a"
     },
     {
       "id": "angine-de-poitrine-hamburg-2026-10-28",
@@ -111,7 +111,7 @@
       "city": "Hamburg, Germany",
       "genre": "Math Rock / Psychedelic /Experimental",
       "durationSec": 4093,
-      "audio": "https://xfuzzx.github.io/melting-tapes/audio/angine-de-poitrine-hamburg-2026.m4a"
+      "audio": "https://xfuzzx.github.io/melting-tapezine/audio/angine-de-poitrine-hamburg-2026.m4a"
     },
     {
       "id": "fuzz-berlin-2023-03-02",
@@ -122,7 +122,7 @@
       "city": "Berlin, GERMANY",
       "genre": "Garage RocK/ PsYchedelic",
       "durationSec": 4719,
-      "audio": "https://xfuzzx.github.io/melting-tapes/audio/fuzz-so36-2023.m4a"
+      "audio": "https://xfuzzx.github.io/melting-tapezine/audio/fuzz-so36-2023.m4a"
     }
   ]
 }
