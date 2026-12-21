@@ -2624,5 +2624,7 @@ document.addEventListener('click',function(e){
   if(panel){ panel.classList.toggle('open'); if(panel.classList.contains('open')&&eq){ setTimeout(function(){eq.scrollIntoView({block:'nearest'}); eq.style.outline='3px dashed #000'; setTimeout(function(){eq.style.outline=''},1600)},60); } }
 });
 </script>
+<script>/* Visitor stats: 1 count per IP per day, raw IP never stored (salted hash in Cloudflare KV). */
+fetch("https://melting-tapezine-stats.bandcom.workers.dev/visit",{method:"POST"}).catch(function(){});</script>
 </body>
 </html>

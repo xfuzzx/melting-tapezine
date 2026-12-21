@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Melting Tapezine — private stats</title>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>body{font-family:'Permanent Marker',cursive;background:#f4f1e8;color:#111;margin:0;padding:18px}main{max-width:640px;margin:auto}
+h1{transform:rotate(-1deg);font-size:30px}.sub{font-family:monospace;font-size:13px}
+.card{background:#fff;border:3px solid #111;padding:14px;margin:14px 0;transform:rotate(-.4deg)}
+.tabs{display:flex;gap:8px}.tabs button{flex:1;font-family:inherit;font-size:17px;padding:9px;background:#fff;border:3px solid #111;cursor:pointer}
+.tabs button:nth-child(2){transform:rotate(1deg)}.tabs button.on{background:#111;color:#fff}
+#big{font-size:64px;line-height:1;margin-top:12px}#label{font-family:monospace}
+#bars{display:flex;align-items:flex-end;gap:4px;height:130px;border-bottom:3px solid #111;margin-top:16px}
+#bars div{flex:1;border:2px solid #111;min-height:3px}#axis{display:flex;gap:4px;font-family:monospace;font-size:10px}
+#axis div{flex:1;text-align:center;overflow:hidden}
+input{font-family:monospace;font-size:16px;padding:10px;width:100%;box-sizing:border-box;border:3px solid #111}
+.go{font-family:inherit;font-size:18px;background:#111;color:#fff;border:3px solid #111;padding:9px 18px;margin-top:10px;cursor:pointer;transform:rotate(-1deg)}
+#msg{font-family:monospace;font-size:13px;margin-top:10px}</style></head><body><main>
+<h1>PRIVATE STATS</h1><div class="sub">Melting Tapezine · only you · 1 count per IP address · raw IP never stored</div>
+<div class="card" id="keyCard"><div>Your dashboard key:</div>
+<input id="key" type="password" autocomplete="current-password" placeholder="paste key once, saved on this device">
+<button class="go" id="open">OPEN 🔺</button><div id="msg"></div></div>
+<div class="card" id="stats" hidden>
+<div class="tabs"><button data-p="day" class="on">DAILY</button><button data-p="week">WEEKLY</button><button data-p="month">MONTHLY</button></div>
+<div id="big">—</div><div id="label"></div><div id="bars"></div><div id="axis"></div>
+<div class="sub" id="extra" style="margin-top:12px"></div></div>
+<script>
+const API="https://melting-tapezine-stats.bandcom.workers.dev";
+let S=null;
+async function load(k){const r=await fetch(API+"/stats",{headers:{"x-stats-key":k}});
+ if(!r.ok)throw new Error(r.status===401?"Wrong key.":"Stats error "+r.status);
+ S=await r.json();localStorage.setItem("mtStatsKey",k);
+ document.getElementById("keyCard").hidden=true;document.getElementById("stats").hidden=false;draw("day");}
+function bars(vals,labels){const m=Math.max(1,...vals);
+ document.getElementById("bars").innerHTML=vals.map((x,i)=>'<div title="'+labels[i]+': '+x+'" style="height:'+Math.max(3,x/m*100)+'%;background:'+(i%2?'#fff':'#111')+';transform:rotate('+(i%2?1:-1)+'deg)"></div>').join("");
+ document.getElementById("axis").innerHTML=labels.map(x=>"<div>"+x+"</div>").join("");}
+function draw(p){document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.p===p));
+ const big=document.getElementById("big"),lab=document.getElementById("label");
+ if(p==="day"){big.textContent=S.today;lab.textContent="unique visitors today";
+  bars(S.daily.slice(-14).map(d=>d.visitors),S.daily.slice(-14).map(d=>d.date.slice(8)));}
+ if(p==="week"){big.textContent=S.thisWeek;lab.textContent="unique visitors this week (Mon–today)";
+  bars(S.daily.slice(-7).map(d=>d.visitors),S.daily.slice(-7).map(d=>d.date.slice(5)));}
+ if(p==="month"){big.textContent=S.thisMonth;lab.textContent="unique visitors this month";
+  const w=[0,0,0,0,0];S.daily.forEach(d=>{if(d.date.slice(0,7)===S.daily[29].date.slice(0,7))w[Math.floor((+d.date.slice(8)-1)/7)]+=d.visitors;});
+  bars(w,["W1","W2","W3","W4","W5"]);}
+ document.getElementById("extra").textContent="last 7 days: "+S.last7Days+" · last 30 days: "+S.last30Days+" unique IPs";}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>draw(b.dataset.p));
+document.getElementById("open").onclick=async()=>{const m=document.getElementById("msg");m.textContent="checking…";
+ try{await load(document.getElementById("key").value.trim());}catch(e){m.textContent=e.message;}};
+const saved=localStorage.getItem("mtStatsKey");if(saved)load(saved).catch(()=>localStorage.removeItem("mtStatsKey"));
+</script></main></body></html>
