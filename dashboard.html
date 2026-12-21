@@ -20,7 +20,8 @@ input{font-family:monospace;font-size:16px;padding:10px;width:100%;box-sizing:bo
 <div class="card" id="stats" hidden>
 <div class="tabs"><button data-p="day" class="on">DAILY</button><button data-p="week">WEEKLY</button><button data-p="month">MONTHLY</button></div>
 <div id="big">—</div><div id="label"></div><div id="bars"></div><div id="axis"></div>
-<div class="sub" id="extra" style="margin-top:12px"></div></div>
+<div class="sub" id="extra" style="margin-top:12px"></div>
+<button class="go" id="excludeBtn">EXCLUDE THIS DEVICE</button><div class="sub" id="excludeMsg"></div></div>
 <script>
 const API="https://melting-tapezine-stats.bandcom.workers.dev";
 let S=null;
@@ -44,5 +45,11 @@ function draw(p){document.querySelectorAll(".tabs button").forEach(b=>b.classLis
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>draw(b.dataset.p));
 document.getElementById("open").onclick=async()=>{const m=document.getElementById("msg");m.textContent="checking…";
  try{await load(document.getElementById("key").value.trim());}catch(e){m.textContent=e.message;}};
+function excludeState(){const on=!localStorage.getItem("mtCountMe")&&(!!localStorage.getItem("mtExcludeMe")||!!localStorage.getItem("mtStatsKey"));
+ document.getElementById("excludeBtn").textContent=on?"THIS DEVICE IS EXCLUDED ✓ (tap to count me again)":"EXCLUDE THIS DEVICE";
+ document.getElementById("excludeMsg").textContent=on?"your visits from this browser are not counted":"";}
+document.getElementById("excludeBtn").onclick=()=>{const on=!localStorage.getItem("mtCountMe")&&(!!localStorage.getItem("mtExcludeMe")||!!localStorage.getItem("mtStatsKey"));
+ if(on){localStorage.setItem("mtCountMe","1");localStorage.removeItem("mtExcludeMe");}else{localStorage.removeItem("mtCountMe");localStorage.setItem("mtExcludeMe","1");}excludeState();};
+excludeState();
 const saved=localStorage.getItem("mtStatsKey");if(saved)load(saved).catch(()=>localStorage.removeItem("mtStatsKey"));
 </script></main></body></html>
