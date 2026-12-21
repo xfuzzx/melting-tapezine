@@ -1610,7 +1610,7 @@ $("#langBanner").addEventListener("click", e => {
   langs.forEach(([c,n])=>{const o=document.createElement("option");o.value=c;o.textContent=n;sel.appendChild(o);});
   sel.addEventListener("change",()=>{
     if(sel.value==="en"){ location.href="https://xfuzzx.github.io/melting-tapezine/"; return; }
-    location.href="https://xfuzzx-github-io.translate.goog/melting-tapes/?_x_tr_sl=en&_x_tr_tl="+sel.value+"&_x_tr_hl=en";
+    location.href="https://xfuzzx-github-io.translate.goog/melting-tapezine/?_x_tr_sl=en&_x_tr_tl="+sel.value+"&_x_tr_hl=en";
   });
   const jc=$("#jackCursor"); let jx=0,jy=0,tx=0,ty=0;
   document.addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY;jc.style.opacity=1;});
@@ -2105,7 +2105,7 @@ document.querySelector("#notifyBtn").addEventListener("click",()=>{
 });
 window.OneSignalDeferred=window.OneSignalDeferred||[];
 OneSignalDeferred.push(async OneSignal=>{
-  await OneSignal.init({appId:"9239bc7d-1968-46e5-a174-d8536bc3b9d3",serviceWorkerPath:"OneSignalSDKWorker.js",serviceWorkerParam:{scope:"/melting-tapes/"}});
+  await OneSignal.init({appId:"9239bc7d-1968-46e5-a174-d8536bc3b9d3",serviceWorkerPath:"OneSignalSDKWorker.js",serviceWorkerParam:{scope:"/melting-tapezine/"}});
   const btn=document.querySelector("#notifyBtn");
   const sync=()=>{ if(OneSignal.Notifications.permission) btn.textContent="Awareness on"; };
   sync();
