@@ -2624,6 +2624,10 @@ document.addEventListener('click',function(e){
   if(panel){ panel.classList.toggle('open'); if(panel.classList.contains('open')&&eq){ setTimeout(function(){eq.scrollIntoView({block:'nearest'}); eq.style.outline='3px dashed #000'; setTimeout(function(){eq.style.outline=''},1600)},60); } }
 });
 </script>
+<style>/* Scroll/refresh buttons: right screen edge, blank right side above mini player, clear of left dock/notify/install */
+#refreshBtn,#downBtn,#topBtn{right:6px!important;width:40px!important;height:40px!important;z-index:90!important}
+#downBtn{bottom:246px!important}#refreshBtn{bottom:198px!important}#topBtn{bottom:150px!important}
+@media(max-width:640px){#refreshBtn,#downBtn,#topBtn{right:4px!important}}</style>
 <script>/* Visitor stats: 1 count per IP per day, raw IP never stored (salted hash in Cloudflare KV). */
 try{if(localStorage.getItem("mtCountMe")||(!localStorage.getItem("mtStatsKey")&&!localStorage.getItem("mtExcludeMe")))fetch("https://melting-tapezine-stats.bandcom.workers.dev/visit",{method:"POST"}).catch(function(){});}catch(e){}</script>
 </body>
