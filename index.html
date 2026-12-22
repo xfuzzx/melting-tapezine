@@ -2632,6 +2632,12 @@ document.addEventListener('click',function(e){
 #tunesBanner{top:20%!important}
 /* hide social network + share dock while scrolling (returns when scrolling stops) */
 body.scrolling .social-dock{opacity:0!important;pointer-events:none!important}</style>
+<script>/* OneSignal prompt: make Later/cancel always dismiss, even if SDK handler misses */
+document.addEventListener("click",function(e){
+  if(e.target.closest("#onesignal-slidedown-cancel-button,.onesignal-slidedown-cancel-button")){
+    setTimeout(function(){var c=document.querySelector("#onesignal-slidedown-container,.onesignal-slidedown-container");if(c)c.style.display="none";},50);
+  }
+},true);</script>
 <script>/* Visitor stats: 1 count per IP per day, raw IP never stored (salted hash in Cloudflare KV). */
 try{if(localStorage.getItem("mtCountMe")||(!localStorage.getItem("mtStatsKey")&&!localStorage.getItem("mtExcludeMe")))fetch("https://melting-tapezine-stats.bandcom.workers.dev/visit",{method:"POST"}).catch(function(){});}catch(e){}</script>
 </body>
